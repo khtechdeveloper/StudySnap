@@ -1,0 +1,203 @@
+/* General Body */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f5f5f5;
+}
+
+/* Navbar */
+.navbar {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+/* Shift the whole menu slightly left from right */
+.custom-nav {
+    margin-right: 100px; /* increase to move more left */
+}
+
+/* Increase gap between navbar items */
+.custom-nav .nav-item {
+    margin-right: 40px; /* space between each button */
+}
+
+/* Optional: hover effect */
+.custom-nav .nav-link:hover {
+    color: #ffd700 !important;
+}
+
+
+/* Hero Section */
+.hero {
+    height: 80vh;
+    color: #fff;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    flex-direction: column;
+}
+
+.top-right-btn {
+    position: absolute;
+    top: 20px;   /* distance from top */
+    right: 20px; /* distance from right */
+}
+.hero h1 {
+    font-size: 3rem;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+}
+.custom-nav {
+    display: flex;
+    justify-content: flex-start; /* start from left by default */
+    gap: 10px; /* space between buttons */
+    margin-left: auto; /* push the menu toward the center-right */
+    margin-right: 150px; /* optional: extra space from right edge */
+}
+
+.hero .btn-primary {
+    background-color: #ffd700;
+    border: none;
+    color: #333;
+    font-weight: 600;
+    padding: 12px 25px;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.hero .btn-primary:hover {
+    background-color: #ffc107;
+}
+
+/* Courses & Students Cards */
+.card {
+    border: none;
+    border-radius: 15px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+/* Objective Section */
+.bg-light {
+    background: #fdfdfd !important;
+}
+
+.bg-light h2 {
+    font-size: 2.5rem;
+}
+
+.bg-light p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Carousel */
+.carousel-container {
+    width: 90%;
+    margin: 50px auto;
+    overflow: hidden;
+    position: relative;
+}
+
+.carousel-track {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.review-card {
+    background: #fff;
+    border-radius: 15px;
+    padding: 20px;
+    margin: 10px;
+    min-width: 30%;
+    box-sizing: border-box;
+    text-align: center;
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+    transition: transform 0.3s;
+}
+
+.review-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 25px rgba(0,0,0,0.2);
+}
+
+.review-card img {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 3px solid #ffd700;
+}
+
+.review-card h3 {
+    margin: 10px 0 5px 0;
+    font-size: 1.2rem;
+    color: #333;
+}
+
+.stars {
+    color: #ffd700;
+    margin: 5px 0 10px 0;
+    font-size: 1.1rem;
+}
+
+.review-card p {
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Footer */
+footer {
+    background: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 50px;
+    font-size: 0.9rem;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+    .review-card {
+        min-width: 45%;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.2rem;
+    }
+    .hero p {
+        font-size: 1.2rem;
+    }
+    .review-card {
+        min-width: 80%;
+    }
+}
+
+
+

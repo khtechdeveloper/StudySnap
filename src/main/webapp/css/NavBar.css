@@ -1,0 +1,40 @@
+@charset "UTF-8";
+.navbar {
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.8rem;
+    color: #fff !important;
+}
+
+.nav-link {
+    color: #fff !important;
+    font-weight: 500;
+}
+
+/* Shift the whole menu slightly left from right */
+.custom-nav {
+    margin-right: 100px;
+}
+
+/* Increase gap between navbar items */
+.custom-nav .nav-item {
+    margin-right: 40px;
+}
+
+/* Optional: hover effect */
+.custom-nav .nav-link:hover {
+    color: #ffd700 !important;
+}
+
+.custom-nav {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-left: auto;
+    margin-right: 150px;
+}
