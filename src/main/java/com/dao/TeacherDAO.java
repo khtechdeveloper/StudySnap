@@ -6,6 +6,7 @@ import com.studySnap.models.TeacherModel;
 import com.studySnap.models.UserModel;
 import com.config.DatabaseConnection;
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class TeacherDAO {
@@ -66,4 +67,35 @@ public class TeacherDAO {
         return null;
     }
 
+    public List<UserModel> getAllTeachers() {
+        List<UserModel> list = new ArrayList<>();
+        String sql = "SELECT u.fname, u.lname, u.email_ID, u.picture_url, u.gender, " +
+                " t.teacherID, t.sub_specialization, t.Registration_Date " +
+                "FROM users u " +
+                "JOIN teachers t ON u.userID = t.userID " +
+                "WHERE u.userType = 'teacher'";
+
+        try (Connection con = db.getConnectionDb();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+            	TeacherModel t = new TeacherModel();
+                t.setSubSpecialization(rs.getString("sub_specialization"));
+                t.setTeacherID(rs.getInt("teacherID"));
+                t.setRegistrationDate(rs.getDate("Registration_Date"));
+                UserModel u=new UserModel();
+                u.setFname(rs.getString("fname"));
+                u.setLname(rs.getString("lname"));
+                u.setEmailID(rs.getString("email_ID"));               
+                u.setPicture(rs.getString("picture_url"));
+                u.setGender(rs.getString("gender"));
+                u.setTeacher(t);
+                list.add(u);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
 	}

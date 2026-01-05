@@ -50,6 +50,8 @@
         th, td {
             padding: 12px 15px;
             text-align: center;
+            transition: all 0.3s ease;
+           
         }
 
         th {
@@ -57,6 +59,7 @@
             color: #fff;
             font-weight: 600;
             text-transform: uppercase;
+            margin-top: 20px;
         }
 
         tr {

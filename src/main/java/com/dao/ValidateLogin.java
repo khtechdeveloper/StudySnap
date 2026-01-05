@@ -112,7 +112,7 @@ public class ValidateLogin {
     			String storedHash = rs.getString("password");
 
                 if (DataValidation.checkPassword(password, storedHash)) {
-                 
+                 System.out.println("password varify..");
                     user = new UserModel();
                     user.setUserID(rs.getInt("userId"));
                     user.setFname(rs.getString("fname"));

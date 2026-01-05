@@ -56,7 +56,8 @@ public class UserModel {
         this.password = password;
     }
 
-    public String getGender() {
+    public String getGender() 
+    {
         return gender;
     }
     public void setGender(String gender) {

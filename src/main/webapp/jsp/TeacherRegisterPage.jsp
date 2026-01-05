@@ -15,6 +15,7 @@
 <div class="signup-container">
     <h2>Teacher Registration Form</h2>
     <form action="<%= request.getContextPath() %>/TeacherServlet" method="post" onsubmit="return formValidation();">
+        
         <div class="form-group">
             <label>Username</label>
             <input type="text" name="username" required>

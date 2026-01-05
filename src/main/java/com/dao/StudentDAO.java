@@ -92,4 +92,49 @@ public class StudentDAO {
 	         return studentList;
 	     }
 	 
+public List<UserModel> getAllStudents() {
+	    	 
+	         List<UserModel> studentList = new ArrayList<>();
+
+	         String sql = "SELECT u.fname, u.lname, u.email_ID, u.gender, u.picture_url,  " +
+	                      "s.stdId, s.course, s.registration_Date " +
+	                      "FROM users u " +
+	                      "JOIN students s ON u.userID = s.userID " +
+	                      "WHERE u.userType = 'student'";
+
+	         try {
+	              PreparedStatement ps = conn.prepareStatement(sql);
+	              ResultSet rs = ps.executeQuery();
+
+	             while (rs.next()) {
+	                 
+	                 UserModel user = new UserModel();
+	                
+	                 user.setFname(rs.getString("fname"));
+	                 user.setLname(rs.getString("lname"));
+	                 user.setEmailID(rs.getString("email_ID"));
+	                 user.setGender(rs.getString("gender"));
+	                 user.setPicture(rs.getString("picture_url"));
+	               
+
+	                 // StudentModel fill
+	                 StudentModel student = new StudentModel();
+	                 student.setStdID(rs.getInt("stdId"));
+	                 student.setCourse(rs.getString("course"));
+	                 student.setRegistrationDate(rs.getDate("registration_Date"));
+
+	                 // Attach
+	                 user.setStudent(student);
+
+	                 // Add to list
+	                 studentList.add(user);
+	             }
+
+	         } catch (Exception e) {
+	             e.printStackTrace();
+	         }
+
+	         return studentList;
+	     }
+	 
 }

@@ -21,7 +21,6 @@ public class LoginServlet extends HttpServlet {
         String email = req.getParameter("email");
         String password = req.getParameter("password");
         
-
         ValidateLogin login = new ValidateLogin();
         String userType=login.getUserType(email);
         
@@ -52,13 +51,17 @@ public class LoginServlet extends HttpServlet {
 
             if ("student".equals(userType) && user.getStudent() != null) {
             	 session.setAttribute("phone", user.getStudent().getPhoneNo());
+            	 res.sendRedirect(req.getContextPath()+"/HomePage.jsp");
             }
-            if("teacher".equals(userType) && user.getTeacher()!=null) {
+            else if("teacher".equals(userType) && user.getTeacher()!=null) {
             	session.setAttribute("phone", user.getTeacher().getPhoneNo());
-            	session.setAttribute("subject", user.getTeacher().getSubSpecialization());
-          
+            	session.setAttribute("subject", user.getTeacher().getSubSpecialization()); 
+            	res.sendRedirect(req.getContextPath()+"/HomePage.jsp");
+            	
+            }else{
+            	res.sendRedirect("jsp/admin/dashboard.jsp");
+            	return;
             }
-            res.sendRedirect(req.getContextPath()+"/HomePage.jsp");
         } else {
             req.setAttribute("errorMessage", "❌ Invalid Email or Password!");
             req.getRequestDispatcher("jsp/LoginPage.jsp").forward(req, res);
